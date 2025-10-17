@@ -15,3 +15,6 @@ pub use undelegate::*;
 
 pub mod close_user;
 pub use close_user::*;
+
+pub mod req_rand_num;
+pub use req_rand_num::*;

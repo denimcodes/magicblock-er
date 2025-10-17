@@ -23,8 +23,8 @@ pub mod er_state_account {
         Ok(())
     }
 
-    pub fn update(ctx: Context<UpdateUser>, new_data: u64) -> Result<()> {
-        ctx.accounts.update(new_data)?;
+    pub fn update(ctx: Context<UpdateUser>, randomness: [u8; 32]) -> Result<()> {
+        ctx.accounts.update(randomness)?;
 
         Ok(())
     }
@@ -51,5 +51,9 @@ pub mod er_state_account {
         ctx.accounts.close()?;
 
         Ok(())
+    }
+
+    pub fn req_rand_num(ctx: Context<ReqRandNum>, client_seed: u8) -> Result<()> {
+        instructions::req_rand_num(ctx, client_seed)
     }
 }
