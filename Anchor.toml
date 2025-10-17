@@ -8,6 +8,9 @@ skip-lint = false
 [programs.localnet]
 er_state_account = "9ChqoFDgVmmvD6Hcajv2JppVZ7S1qPDozrTw4V7q2yLP"
 
+[programs.devnet]
+er_state_account = "Hnqv7YZRwfFP2YcpXg5WEdKbj2SM8dmMKqxCApEwnj5m"
+
 [registry]
 url = "https://api.apr.dev"
 

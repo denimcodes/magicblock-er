@@ -55,14 +55,19 @@ describe("er-state-account", () => {
   });
 
   it("Update State!", async () => {
+    const clientSeed = 8;
     const tx = await program.methods
-      .update(new BN(42))
+      .reqRandNum(clientSeed)
       .accountsPartial({
         user: anchor.Wallet.local().publicKey,
-        userAccount: userAccount,
+        userAccount,
       })
       .rpc();
-    console.log("\nUser Account State Updated: ", tx);
+    console.log("Random number requested: ", tx);
+
+    let user = await program.account.userAccount.fetch(userAccount);
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    console.log("user: ", user);
   });
 
   it("Delegate to Ephemeral Rollup!", async () => {
@@ -138,16 +143,20 @@ describe("er-state-account", () => {
     console.log("\nUser Account Undelegated: ", txHash);
   });
 
-  // it("Update State!", async () => {
-  //   let tx = await program.methods
-  //     .update(new anchor.BN(45))
-  //     .accountsPartial({
-  //       user: anchor.Wallet.local().publicKey,
-  //       userAccount: userAccount,
-  //     })
-  //     .rpc();
+  it("Update State!", async () => {
+    const clientSeed = 8;
+    const tx = await program.methods
+      .reqRandNum(clientSeed)
+      .accountsPartial({
+        user: anchor.Wallet.local().publicKey,
+        userAccount,
+      })
+      .rpc();
+    console.log("Random number requested: ", tx);
 
-  //   console.log("\nUser Account State Updated: ", tx);
+    let user = await program.account.userAccount.fetch(userAccount);
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    console.log("user: ", user);
   });
 
   it("Close Account!", async () => {

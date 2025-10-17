@@ -9,7 +9,7 @@ mod state;
 
 use instructions::*;
 
-declare_id!("9ChqoFDgVmmvD6Hcajv2JppVZ7S1qPDozrTw4V7q2yLP");
+declare_id!("Hnqv7YZRwfFP2YcpXg5WEdKbj2SM8dmMKqxCApEwnj5m");
 
 #[ephemeral]
 #[program]
